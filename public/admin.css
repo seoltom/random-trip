@@ -1,0 +1,54 @@
+body.admin { display: block; height: auto; min-height: 100dvh; background: var(--fill); }
+.admin .sign { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 16px max(20px, calc(50% - 490px)); background: #fff; border-bottom: 1px solid var(--line); }
+.admin .sign p { margin: 2px 0 0; font-size: 15px; font-weight: 400; letter-spacing: inherit; color: var(--muted); }
+.admin .sign nav { display: flex; gap: 18px; align-items: center; font-size: 15px; font-weight: 500; }
+.admin .sign nav a:hover { color: var(--accent); }
+.admin .sign button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--fill); font-weight: 600; }
+.admin .sign button:hover { background: var(--fill-deep); }
+.admin main { max-width: 1020px; margin: 0 auto; padding: 28px 20px 56px; }
+.admin h2 { margin: 0 0 18px; font-size: 24px; font-weight: 700; letter-spacing: -.03em; }
+.card { padding: 30px; background: #fff; border-radius: 20px; }
+.card label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; }
+.card .field { margin: 22px 0; }
+.card .hint { margin: 6px 0 0; }
+.card .notice { margin: 0 0 20px; }
+.card .primary, .card .secondary { min-height: 50px; }
+#model-list { margin-top: 14px; }
+#load-models { margin-top: 4px; }
+#login { max-width: 420px; margin: 7vh auto; }
+#login .primary { width: 100%; margin-top: 14px; }
+.link { padding: 0; border: 0; background: none; color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.message { margin: 18px 0 0; font-weight: 500; }
+.message:empty { display: none; }
+.message.good { color: #0a7a4b; }
+.message.bad { color: var(--red); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.buttons .primary { flex: 1 1 200px; }
+
+#sections { display: inline-flex; gap: 4px; margin-bottom: 20px; padding: 4px; border-radius: 14px; background: var(--fill-deep); }
+#sections button { min-height: 42px; padding: 0 20px; border: 0; border-radius: 10px; background: none; font-weight: 600; color: var(--muted); }
+#sections button:hover { color: var(--ink); }
+#sections button[aria-current=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px #13161b2e; }
+
+#workspace { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+#providers { display: grid; gap: 4px; padding: 10px; border-radius: 20px; background: #fff; }
+#providers button { padding: 12px 14px; border: 0; border-radius: var(--radius); background: none; text-align: left; }
+#providers button:hover { background: var(--fill); }
+#providers button[aria-current=true] { background: var(--accent-pale); }
+#providers button[aria-current=true] b { color: var(--accent-deep); }
+#providers b { display: block; font-weight: 600; }
+#providers small.active { color: var(--accent-deep); font-weight: 600; }
+
+#general h3 { margin: 34px 0 12px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 18px; }
+#general dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; }
+#general dt { font-weight: 600; }
+#general dd { margin: 0; color: var(--muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+@media (max-width: 760px) {
+  .admin main { padding-top: 20px; }
+  .card { padding: 22px 20px; }
+  #workspace { grid-template-columns: 1fr; }
+  #providers { grid-template-columns: 1fr 1fr; }
+  .pair, #general dl { grid-template-columns: 1fr; gap: 0; }
+  #general dd { margin-bottom: 12px; }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>관리자 | 랜덤여행</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/pretendard/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin">
+  <header class="sign">
+    <div><h1>관리자</h1><p id="status">확인하는 중</p></div>
+    <nav><a href="/">서비스 보기</a><button type="button" id="logout" hidden>로그아웃</button></nav>
+  </header>
+
+  <main>
+    <p id="disabled" class="notice" hidden></p>
+
+    <form id="login" class="card" hidden>
+      <h2>로그인</h2>
+      <input type="text" name="username" autocomplete="username" value="admin" hidden>
+      <label>관리자 비밀번호<input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">로그인</button>
+      <p class="message" role="alert"></p>
+    </form>
+
+    <nav id="sections" aria-label="관리 메뉴" hidden>
+      <button type="button" data-target="workspace">AI 연결</button>
+      <button type="button" data-target="general">서비스 설정</button>
+    </nav>
+
+    <form id="general" class="card" novalidate hidden>
+      <h2>서비스 설정</h2>
+      <p>비워 두면 흐리게 보이는 기본값을 씁니다. 저장하면 바로 적용됩니다.</p>
+      <div class="pair">
+        <div class="field">
+          <label>하루에 만들 수 있는 여행<input type="number" name="dailyLimit" min="1" max="100000" inputmode="numeric"></label>
+          <p class="hint" id="today"></p>
+        </div>
+        <div class="field">
+          <label>한 사람이 1시간에 만들 수 있는 여행<input type="number" name="hourlyIpLimit" min="1" max="1000" inputmode="numeric"></label>
+          <p class="hint">IP 주소를 기준으로 셉니다.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>지도 타일 주소<input type="text" name="tileUrl" spellcheck="false"></label>
+        <p class="hint">MapTiler 같은 곳에서 받은 주소를 넣습니다. 주소에 든 키는 방문자에게 보이므로 제공사에서 내 도메인만 쓰도록 제한하세요.</p>
+      </div>
+      <label>지도 출처 문구<input type="text" name="tileAttribution" spellcheck="false"></label>
+      <p class="message" role="status"></p>
+      <div class="buttons"><button type="submit" class="primary">저장</button></div>
+
+      <h3>서버에서만 바꿀 수 있는 값</h3>
+      <dl>
+        <dt>저장소</dt><dd id="storage"></dd>
+        <dt>관리자 비밀번호</dt><dd>환경 변수 ADMIN_PASSWORD. 바꾸면 저장된 API 키를 다시 입력해야 합니다.</dd>
+      </dl>
+    </form>
+
+    <div id="workspace" hidden>
+      <nav id="providers" aria-label="AI 제공사"></nav>
+
+      <form id="editor" class="card" novalidate autocomplete="off">
+        <h2 id="title"></h2>
+        <p id="warning" class="notice" hidden></p>
+
+        <label id="url-field">API 주소<input type="url" name="baseUrl" placeholder="https://example.com/v1" spellcheck="false"></label>
+
+        <div class="field">
+          <label>API 키<input type="password" name="apiKey" autocomplete="new-password" spellcheck="false"></label>
+          <p class="hint"><span id="key-status"></span> <a id="key-link" target="_blank" rel="noopener">키 발급 안내</a> <button type="button" id="remove-key" class="link">저장된 키 삭제</button></p>
+        </div>
+
+        <div class="field">
+          <label>모델<input type="text" name="model" spellcheck="false"></label>
+          <button type="button" id="load-models" class="secondary">모델 목록 불러오기</button>
+          <label id="model-list" hidden>불러온 모델에서 고르기<select></select></label>
+        </div>
+
+        <label>생각하는 정도<select name="effort"></select></label>
+        <p class="hint">높일수록 일정이 꼼꼼해지지만 느려지고 비용이 늘어납니다.</p>
+
+        <p class="message" role="status"></p>
+        <div class="buttons">
+          <button type="button" id="test" class="secondary">연결 테스트</button>
+          <button type="submit" id="save" class="secondary">저장</button>
+          <button type="button" id="activate" class="primary">저장하고 사용</button>
+        </div>
+        <p class="hint">연결 테스트는 제공사에 짧은 요청을 실제로 보내므로 소액이 청구될 수 있습니다.</p>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
